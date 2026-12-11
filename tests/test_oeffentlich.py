@@ -21,6 +21,7 @@ PROJEKT = Path(__file__).resolve().parents[1]
 ERLAUBT = {".py", ".toml", ".md", ".txt", ".yml", ".yaml", ".spec", ".ps1", ".cmd", ".ico", ""}
 ERLAUBTE_NAMEN = {"LICENSE", ".gitignore", ".gitattributes"}
 UEBERSPRINGEN = {
+    ".git",
     "__pycache__",
     ".pytest_cache",
     ".ruff_cache",
@@ -28,7 +29,7 @@ UEBERSPRINGEN = {
     ".venv-build",
     "build",
     "dist",
-}  # .venv-build: build_windows.ps1
+}  # .git: im öffentlichen Repo; .venv-build: build_windows.ps1
 VERBOTEN_DATEI = PROJEKT.parents[2] / "partikel" / "config" / "oeffentlich_verboten.txt"
 
 
