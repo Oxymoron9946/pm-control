@@ -1,0 +1,40 @@
+# Release bei einem Versions-Tag vX.Y.Z: bauen, testen, Selbsttest der exe, Build-Attestation,
+# GitHub-Release mit ZIP und SHA256SUMS.txt; Text aus src/partikel/daten/CHANGELOG.md.
+# Auslösen: Version in pyproject.toml und src/partikel/__init__.py erhöhen, CHANGELOG ergänzen, dann
+#   git tag v0.2.0 && git push origin v0.2.0
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write         # Release anlegen
+  id-token: write         # Attestation (Sigstore)
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Tests, Bau, Selbsttest
+        shell: pwsh
+        run: ./packaging/build_windows.ps1 -Tag "${{ github.ref_name }}"
+      - name: Build-Attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/PM-Control-*-win64.zip
+      - name: Release erstellen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $v = $tag.TrimStart("v")
+          .venv-build\Scripts\python.exe packaging\release_werkzeug.py notizen --out dist\notizen.md
+          gh release create $tag "dist\PM-Control-$v-win64.zip" "dist\SHA256SUMS.txt" `
+            --title "PM-Control $v" --notes-file dist\notizen.md

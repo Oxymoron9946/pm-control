@@ -1,0 +1,7 @@
+# Hält die Versionen der GitHub Actions aktuell (Pull Requests einmal im Monat).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

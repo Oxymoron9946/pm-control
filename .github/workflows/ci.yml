@@ -1,0 +1,35 @@
+# Prüfung bei jedem Push auf main und jedem Pull Request: Lint, Tests, Windows-Bau mit Selbsttest.
+# Die gebaute exe liegt 14 Tage als Artefakt am Lauf (zum Ausprobieren vor einem Release).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Lint
+        shell: pwsh
+        run: uvx ruff check .
+      - name: Tests, Bau, Selbsttest
+        shell: pwsh
+        run: ./packaging/build_windows.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pm-control-windows
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/selbsttest.txt
+          if-no-files-found: error
+          retention-days: 14

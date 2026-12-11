@@ -1,0 +1,13 @@
+# PM-Control: Anwendung und Updates.
+# github_repo: öffentliches Repo "konto/name". Solange der Platzhalter steht, sucht die App nicht nach
+# Updates; tests/test_oeffentlich.py meldet ihn (Test übersprungen bis zum Eintrag, dann Pflicht).
+name = "PM-Control"
+github_repo = "Oxymoron9946/pm-control"
+github_api = "https://api.github.com"
+# Dateinamen im Release ({version} = Version ohne "v")
+zip_muster = "PM-Control-{version}-win64.zip"
+pruefsummen = "SHA256SUMS.txt"
+# Ordner je Version am PC des Stands, daneben aktuell.txt und PM-Control.cmd
+ordner_muster = "PM-Control-{version}"
+exe_name = "PM-Control.exe"
+versionen_behalten = 3

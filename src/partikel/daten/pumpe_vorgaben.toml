@@ -1,0 +1,17 @@
+# Vorgaben der Pumpensteuerung (KOSTAL INVEOR über Modbus RTU), aus dem Skript
+# frequency_converter.py und den Handbüchern (Feldbus MODBUS V1.80, INVEOR M V3.40).
+port = "COM3"              # am PC des Stands (INVERTERpc); das Skript hatte COM4
+adresse = 247              # Parameter 6.050
+baudrate = 38400           # 6.051 = 2
+parity = "E"               # 6.065 = 0: 8E1, 16-Bit-Register
+stopbits = 1
+timeout_s = 1.0
+faktor_sollwert = 4.56     # Register 2002 [0,1 Hz] je m³/h (wie im Skript, Herkunft offen)
+faktor_luftstrom = 11.55   # m³/h je V an Analogeingang 1 (Durchflussmesser, wie im Skript)
+luftstrom_max = 110.0      # m³/h, Eingabegrenze wie im Skript
+takt_s = 1.0               # Lesetakt in s
+# Stopp über Steuerwort 0x045E (Bit 0 = 0, Stillsetzen über Rampe); am Gerät noch nicht geprüft.
+# false = Stopp wie bisher nur über Sollwert 0.
+stopp_steuerwort = false
+# CSV wie das Skript: <Dokumente>\Frequenzumrichter\<JJJJ-MM-TT_hh-mm-ss>_frequency_converter_values.csv
+csv_ordner = "~/Documents/Frequenzumrichter"

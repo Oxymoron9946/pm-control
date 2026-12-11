@@ -1,0 +1,21 @@
+# Vorgaben der PM-Messsoftware, übernommen aus dem Frontpanel von TSI_Data.vi
+# (partikel/legacy/labview/pm/TSI__Datap.png, Stand der Lieferung 2026-12-09).
+# Kommandozeilenargumente von `python -m partikel.pm` überschreiben sie.
+
+tsi_adresse = "169.254.19.49"   # TSI Address
+tsi_port = 3602                 # remote port TSI
+grimm_port = "COM5"             # Grimm Port (VISA-Name)
+task = "Processdata"            # Task (TSI_Commands.ctl)
+zykluszeit_s = 30.0             # Time Target (s), Beschriftung „TSI Measure cycletime [sec]“
+ordner = 'C:\temp'              # fest im Diagramm (N3888/N4995)
+warten_ms = 50                  # Wait (ms) N788
+
+# Nicht im Original eingestellt (VISA/MAX am Laborrechner, F3); erschlossen
+grimm_baudrate = 9600
+
+# Ländereinstellung des Laborrechners, erschlossen (F5)
+datum_format = "%d.%m.%Y"
+zeit_format = "%H:%M:%S"
+
+# Befehl für Task „Messdaten“ (Original RMBINS, Kommentar RMMEAS; L1, F1)
+messdaten_befehl = "RMBINS"

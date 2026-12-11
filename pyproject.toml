@@ -1,0 +1,47 @@
+[project]
+name = "partikel"
+version = "0.3.1"
+description = "PM-Control: Steuerung der Luftstrom-Pumpe (KOSTAL INVEOR, Modbus RTU) und PM-Messung (TSI über TCP, Grimm seriell) eines Partikel-Teststands, mit Simulatoren"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# Oberfläche (PM-Control)
+gui = ["pyside6-essentials>=6.12", "pyqtgraph>=0.14"]
+# echte Geräte am PC des Stands: Grimm seriell, INVEOR über Modbus RTU
+labor = ["pyserial>=3.5", "pymodbus>=3.16.2"]
+
+[project.scripts]
+partikel-pm = "partikel.pm:main"
+
+[project.gui-scripts]
+pm-control = "partikel.gui.app:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2", "pytest-qt>=4.5", "ruff>=0.17"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "partikel"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "BLE", "PIE", "C4"]
+# deutsche Texte mit −, ×, „…“ gewollt; Zeilenlänge regelt ruff format
+ignore = ["RUF001", "RUF002", "RUF003", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["partikel"]
